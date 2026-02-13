@@ -89,6 +89,7 @@ print("="*50)
 print("\nClassification Report:")
 print(classification_report(y_test, y_pred))
 
+
 # 9. Confusion Matrix
 cm = confusion_matrix(y_test, y_pred)
 plt.figure(figsize=(6,5))
@@ -98,6 +99,7 @@ plt.xlabel("Predicted")
 plt.ylabel("Actual")
 plt.savefig("images/confusion_matrix.png",dpi=300,bbox_inches='tight')
 plt.show()
+
 
 # 10. ROC Curve
 fpr, tpr, thresholds = roc_curve(y_test, y_prob)
@@ -110,6 +112,7 @@ plt.title("ROC Curve")
 plt.legend()
 plt.savefig("images/roc_curve.png",dpi=300,bbox_inches='tight')
 plt.show()
+
 
 # 11. Feature Importance
 plt.figure(figsize=(10,6))
@@ -136,11 +139,11 @@ plt.tight_layout()
 plt.savefig("images/feature_importance.png",dpi=300,bbox_inches='tight')
 plt.show()
 
+
 # 12. Save Model
 joblib.dump(model, "model/diabetes_model.pkl")
 joblib.dump(X.columns, "model/model_columns.pkl")
 print("Model saved successfully!")
-
 print("\nKey Insights:")
 print("- BMI_Age and HighBP are strong predictors of diabetes.")
 print("- The model achieves 86% accuracy with strong ROC-AUC.")
