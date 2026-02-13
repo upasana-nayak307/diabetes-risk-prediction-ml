@@ -3,18 +3,15 @@ import pandas as pd
 import joblib
 
 # Load model
-model = joblib.load("diabetes_model.pkl")
-model_columns = joblib.load("model_columns.pkl")
+model = joblib.load("model/diabetes_model.pkl")
+model_columns = joblib.load("model/model_columns.pkl")
 
 st.set_page_config(page_title="Diabetes Risk Assessment", page_icon="🏥")
 
 st.title("🏥 Diabetes Risk Assessment System")
 st.write("Clinical Decision Support Tool")
 
-# ==============================
 # Sidebar Inputs
-# ==============================
-
 st.sidebar.header("Patient Health Indicators")
 
 HighBP = 1 if st.sidebar.selectbox("High Blood Pressure", ["No", "Yes"]) == "Yes" else 0
@@ -39,12 +36,8 @@ Age = st.sidebar.slider("Age Category (1-13)", 1, 13)
 Education = st.sidebar.slider("Education Level (1-6)", 1, 6)
 Income = st.sidebar.slider("Income Level (1-8)", 1, 8)
 
-# ==============================
 # Prediction Button (Main Area)
-# ==============================
-
 if st.button("Predict Diabetes Risk"):
-
     input_data = pd.DataFrame([{
         "HighBP": HighBP,
         "HighChol": HighChol,
@@ -69,7 +62,6 @@ if st.button("Predict Diabetes Risk"):
         "Income": Income
     }])
 
-    # Recreate engineered features
     input_data["BMI_Age"] = input_data["BMI"] * input_data["Age"]
     input_data["BP_Chol"] = input_data["HighBP"] * input_data["HighChol"]
     input_data["Lifestyle_Risk"] = (
@@ -78,7 +70,6 @@ if st.button("Predict Diabetes Risk"):
         input_data["HvyAlcoholConsump"]
     )
 
-    # Ensure correct column order
     input_data = input_data.reindex(columns=model_columns, fill_value=0)
 
     prediction = model.predict(input_data)
